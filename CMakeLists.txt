@@ -1,11 +1,11 @@
-cmake_minimum_required (VERSION 3.16.4...4.1.0)
+cmake_minimum_required (VERSION 3.16.4...5.1.0)
 if (CMAKE_VERSION VERSION_GREATER_EQUAL "3.24.0")
     cmake_policy(SET CMP0135 NEW)
 	cmake_policy(SET CMP0091 NEW)
 endif()
 
 project(opentls
-	VERSION 4.1.21
+	VERSION 4.1.22
 	DESCRIPTION "A new TLS library, designed to make it easier to write foolproof applications."
     LANGUAGES C
 )
