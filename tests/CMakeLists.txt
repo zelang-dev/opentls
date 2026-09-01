@@ -8,7 +8,7 @@ include_directories(
 file(COPY ca-root-rsa.pem DESTINATION ${CMAKE_BINARY_DIR})
 file(COPY server1-rsa-chain.pem DESTINATION ${CMAKE_BINARY_DIR})
 file(COPY server1-rsa.pem DESTINATION ${CMAKE_BINARY_DIR})
-add_definitions(-D_PATH_SSL_CA_FILE=\"${CMAKE_CURRENT_SOURCE_DIR}/../cert.pem\")
+add_definitions(-D_PATH_SSL_CA_FILE="${CMAKE_CURRENT_SOURCE_DIR}/../cert.pem")
 
 file(TO_NATIVE_PATH ${CMAKE_CURRENT_SOURCE_DIR} TEST_SOURCE_DIR)
 

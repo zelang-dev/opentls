@@ -592,7 +592,7 @@ string(REPLACE "\"" "" openssl_dir_log "${openssl_dir}")
 message("OPENSSLDIR=${openssl_dir_log}")
 
 set(OPENSSLDIR ${openssl_dir_log} CACHE PATH "Set the default openssl directory" FORCE)
-add_definitions(-DTLS_DEFAULT_CA_FILE=\"${OPENSSLDIR}/cert.pem\")
+add_definitions(-DTLS_DEFAULT_CA_FILE="${OPENSSLDIR}/cert.pem")
 
 set_target_properties(${PROJECT_NAME} PROPERTIES
 	OUTPUT_NAME ${PROJECT_NAME}
