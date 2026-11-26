@@ -366,9 +366,8 @@ do_tls_tests(void)
 	if ((server_cfg = tls_config_new()) == NULL)
 		errx(1, "failed to create tls server config");
 	if (tls_config_set_keypair_file(server_cfg, certfile, keyfile) == -1)
-		errx(1, "failed to set keypair: %s",
-		    tls_config_error(server_cfg));
-/*
+		errx(1, "failed to set keypair: %s",  tls_config_error(server_cfg));
+
 	tls_reset(client);
 	if (tls_configure(client, client_cfg) == -1)
 		errx(1, "failed to configure client: %s", tls_error(client));
@@ -377,7 +376,6 @@ do_tls_tests(void)
 		errx(1, "failed to configure server: %s", tls_error(server));
 
 	failure |= test_tls_cbs(client, server);
-*/
 	tls_reset(client);
 	if (tls_configure(client, client_cfg) == -1)
 		errx(1, "failed to configure client: %s", tls_error(client));
@@ -547,7 +545,7 @@ main(int argc, char **argv)
 	keyfile = argv[3];
 
 	failure |= do_tls_tests();
-	//failure |= do_tls_ordering_tests();
+	failure |= do_tls_ordering_tests();
 	failure |= do_tls_version_tests();
 
 	return (failure);

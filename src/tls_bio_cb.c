@@ -92,7 +92,9 @@ bio_cb_ctrl(BIO *bio, int cmd, long num, void *ptr)
 	case BIO_CTRL_GET:
 	case BIO_CTRL_SET:
 	default:
-		ret = BIO_ctrl(BIO_next(bio), cmd, num, ptr);
+		/* BIO_ctrl(NULL, ...) returns -1, which breaks callers like BIO_get_ktls_send(). */
+		ret = (BIO_next(bio) != NULL) ?
+		    BIO_ctrl(BIO_next(bio), cmd, num, ptr) : 0;
 	}
 
 	return (ret);
