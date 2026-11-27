@@ -1096,3 +1096,7 @@ int tls_flush(struct tls *ctx) {
 
 	return rv;
 }
+
+int tls_fd(struct tls *ctx) {
+	return ctx->socket;
+}

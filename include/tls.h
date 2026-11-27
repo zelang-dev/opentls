@@ -239,6 +239,9 @@ const char *tls_peer_ocsp_url(struct tls *_ctx);
 /* Custom: similar to `BIO_flush` */
 int tls_flush(struct tls *_ctx);
 
+/* Return underlying `fd/socket` */
+int tls_fd(struct tls *_ctx);
+
 /*
  * OPENSSL_posix_to_tm converts a int64_t POSIX time value in |time|, which must
  * be in the range of year 0000 to 9999, to a broken out time value in |tm|. It
