@@ -64,8 +64,8 @@ Add to **CMakeLists.txt**
 find_package(opentls QUIET)
 if(NOT opentls_FOUND)
     FetchContent_Declare(opentls
-        URL https://github.com/zelang-dev/opentls/archive/refs/tags/4.1.22.zip
-        URL_MD5 4bf600163ddf651a64fd4472200dbd99
+        URL https://github.com/zelang-dev/opentls/archive/refs/tags/4.1.23.zip
+        URL_MD5 044b75fb8d9b2cc14e5cf959b7c28381
     )
     FetchContent_MakeAvailable(opentls)
 endif()
