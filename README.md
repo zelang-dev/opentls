@@ -63,11 +63,12 @@ Add to **CMakeLists.txt**
 ```c
 find_package(opentls QUIET)
 if(NOT opentls_FOUND)
-    FetchContent_Declare(opentls
-        URL https://github.com/zelang-dev/opentls/archive/refs/tags/4.1.23.zip
-        URL_MD5 044b75fb8d9b2cc14e5cf959b7c28381
-    )
-    FetchContent_MakeAvailable(opentls)
+ FetchContent_Declare(opentls
+  URL https://github.com/zelang-dev/opentls/archive/refs/tags/4.1.25.zip
+  URL_MD5 07edc33a00dd46b8e92b341bcc777818
+ )
+ FetchContent_MakeAvailable(opentls)
+ file(COPY ${opentls_SOURCE_DIR}/include/tls.h DESTINATION ${CMAKE_CURRENT_SOURCE_DIR}/include)
 endif()
 
 target_include_directories(your_project PUBLIC $<BUILD_INTERFACE:${OPENSSL_INCLUDE_DIR}
