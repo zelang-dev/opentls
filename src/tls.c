@@ -22,6 +22,11 @@
 #include <pthread.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/socket.h>
+#ifndef _WIN32
+#include <netdb.h>
+#include <fcntl.h>
+#endif
 #include <unistd.h>
 
 #include <openssl/bio.h>
@@ -1099,4 +1104,60 @@ int tls_flush(struct tls *ctx) {
 
 int tls_fd(struct tls *ctx) {
 	return ctx->socket;
+}
+
+#ifdef _WIN32
+int tls_nonblocking(int fd) {
+	u_long mode = 1;
+	return ioctlsocket((SOCKET)fd, FIONBIO, &mode);
+}
+#else
+int tls_nonblocking(int fd) {
+	int flags = fcntl(fd, F_GETFL, 0);
+	if (flags == -1) return -1;
+	return fcntl(fd, F_SETFL, flags | O_NONBLOCK);
+}
+#endif
+
+int tls_create_socket(const char *host, const char *port) {
+#ifdef _WIN32
+	ADDRINFOA hints;
+	PADDRINFOA res;
+#else
+	struct addrinfo hints, *res;
+#endif
+	memset(&hints, 0, sizeof(hints));
+	hints.ai_family = AF_UNSPEC;
+	hints.ai_socktype = SOCK_STREAM;
+
+	if (getaddrinfo(host, port, &hints, &res) != 0) {
+		perror("getaddrinfo");
+		return -1;
+	}
+
+	intptr_t sock_fd = socket(res->ai_family, res->ai_socktype, res->ai_protocol);
+	if (sock_fd < 0) {
+		perror("socket");
+		freeaddrinfo(res);
+		return -1;
+	}
+
+	if (tls_nonblocking((int)sock_fd) < 0) {
+		perror("tls_nonblocking");
+		close(sock_fd);
+		freeaddrinfo(res);
+		return -1;
+	}
+
+	if (connect(sock_fd, res->ai_addr, res->ai_addrlen) < 0) {
+		if (errno != EINPROGRESS) {
+			perror("connect");
+			close(sock_fd);
+			freeaddrinfo(res);
+			return -1;
+		}
+	}
+
+	freeaddrinfo(res);
+	return (int)sock_fd;
 }
